@@ -105,7 +105,7 @@ def create_profiles(config: config.BuildToolsConfig):
 
     conan_profiles_path = _get_conan_profiles_path(config.workspace_dir)
     
-    conan_profile = configparser.ConfigParser()
+    conan_profile = configparser.ConfigParser(delimiters=["="])
     conan_profile.read(f'{conan_profiles_path}/default')
 
     conan_profile['settings']['build_type'] = "Release"
@@ -116,7 +116,7 @@ def create_profiles(config: config.BuildToolsConfig):
     if config.is_ninja_set():
         conan_profile['conf']['tools.cmake.cmaketoolchain:generator'] = "Ninja"
 
-    with open(f'{conan_profiles_path}/release', "w") as file:
+    with open(f'{conan_profiles_path}/release', "w", encoding="UTF-8") as file:
         conan_profile.write(file)
 
     conan_profile['settings']['build_type'] = "Debug"
